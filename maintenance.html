@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submit a maintenance request for your home at Apache River Apartments.">
+  <meta name="theme-color" content="#f1f4f1">
+  <title data-en="Maintenance Request | Apache River Apartments" data-es="Solicitud de mantenimiento | Apache River Apartments">Maintenance Request | Apache River Apartments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/maintenance.css">
+  <script src="js/supabase-config.js"></script>
+  <script src="js/maintenance.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-en="Skip to content" data-es="Saltar al contenido">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Apache River Apartments home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/><path d="M3 18c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/><path d="M3 24c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/></svg><span class="brand-text"><span class="brand-name">APACHE RIVER</span>
+        <span class="brand-subtitle">APARTMENTS</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+      <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="comunidad.html" data-en="Our Community" data-es="Nuestra comunidad">Our Community</a>
+        <a href="departamentos.html" data-en="Residences" data-es="Departamentos">Residences</a>
+        <a href="galeria.html" data-en="Gallery" data-es="Galería">Gallery</a>
+        <a aria-current="page" href="maintenance.html" data-en="Maintenance Request" data-es="Solicitud de mantenimiento">Maintenance Request</a>
+        <a href="index.html#contact" data-en="Contact" data-es="Contacto">Contact</a>
+        <div class="language-switch" role="group" aria-label="Choose language">
+          <button class="language-button is-active" type="button" data-language="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button class="language-button" type="button" data-language="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="button button-small nav-cta" href="index.html#tour" data-en="Schedule a tour" data-es="Agenda una visita">Schedule a tour</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow" data-en="Residents" data-es="Residentes">Residents</p>
+        <h1 data-en="Maintenance request" data-es="Solicitud de mantenimiento">Maintenance request</h1>
+        <p class="page-hero-copy" data-en="Tell us what is going on and our team will take care of it." data-es="Cuéntanos qué está pasando y nuestro equipo se encargará.">Tell us what is going on and our team will take care of it.</p>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="container mx-wrap">
+        <form class="form-panel mx-form" id="mx-form" novalidate>
+          <p class="mx-h" data-en="About you" data-es="Tus datos">About you</p>
+          <div class="form-grid">
+            <label class="field"><span data-en="Full name" data-es="Nombre completo">Full name</span><input name="name" required autocomplete="name"></label>
+            <label class="field"><span data-en="Apartment / unit" data-es="Departamento / unidad">Apartment / unit</span><input name="unit" required placeholder="A4"></label>
+            <label class="field"><span data-en="Phone" data-es="Teléfono">Phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+            <label class="field"><span data-en="Email (optional)" data-es="Correo (opcional)">Email (optional)</span><input name="email" type="email" autocomplete="email"></label>
+          </div>
+
+          <p class="mx-h" data-en="What needs fixing" data-es="Qué hay que arreglar">What needs fixing</p>
+          <div class="form-grid">
+            <label class="field"><span data-en="Category" data-es="Categoría">Category</span><select name="category" id="mx-category" required><option value="">…</option></select></label>
+            <label class="field"><span data-en="Location" data-es="Ubicación">Location</span><select name="location" id="mx-location" required><option value="">…</option></select></label>
+            <label class="field field-full"><span data-en="Description" data-es="Descripción">Description</span><textarea name="description" rows="4" required placeholder="What happened? When did it start?"></textarea></label>
+          </div>
+
+          <p class="mx-h" data-en="Property access" data-es="Acceso a la propiedad">Property access</p>
+          <p class="mx-q" data-en="May we enter your home without notice to make the repair?" data-es="¿Podemos entrar a tu casa sin previo aviso para hacer la reparación?">May we enter your home without notice to make the repair?</p>
+          <div class="choices" role="radiogroup">
+            <label class="choice"><input type="radio" name="access" value="yes"><span data-en="Yes, you may enter" data-es="Sí, pueden entrar">Yes, you may enter</span></label>
+            <label class="choice"><input type="radio" name="access" value="no"><span data-en="No, please coordinate with me" data-es="No, por favor coordinen conmigo">No, please coordinate with me</span></label>
+          </div>
+          <label class="field mx-notes" id="mx-notes" hidden><span data-en="When can we come in? Add any notes (pets, alarm, etc.)" data-es="¿Cuándo podemos entrar? Agrega indicaciones (mascotas, alarma, etc.)">When can we come in? Add any notes (pets, alarm, etc.)</span><textarea name="accessNotes" rows="3"></textarea></label>
+
+          <p class="mx-h" data-en="Photos" data-es="Fotos">Photos</p>
+          <label class="uploader">
+            <input type="file" id="mx-files" accept="image/*" multiple hidden>
+            <span data-en="Tap to add photos of the problem (up to 5)" data-es="Toca para agregar fotos del problema (hasta 5)">Tap to add photos of the problem (up to 5)</span>
+          </label>
+          <div class="mx-thumbs" id="mx-thumbs"></div>
+
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="button button-gold" type="submit" data-en="Send request" data-es="Enviar solicitud">Send request</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/><path d="M3 18c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/><path d="M3 24c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/></svg><span class="brand-text"><span class="brand-name">APACHE RIVER</span><span class="brand-subtitle">APARTMENTS</span></span></a>
+        <p data-en="A place to feel at home." data-es="Un lugar para sentirte en casa.">A place to feel at home.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="comunidad.html" data-en="Our Community" data-es="Nuestra comunidad">Our Community</a>
+        <a href="departamentos.html" data-en="Residences" data-es="Departamentos">Residences</a>
+        <a href="galeria.html" data-en="Gallery" data-es="Galería">Gallery</a>
+        <a href="maintenance.html" data-en="Maintenance Request" data-es="Solicitud de mantenimiento">Maintenance Request</a>
+        <a href="index.html#contact" data-en="Contact" data-es="Contacto">Contact</a>
+      </nav>
+      <a class="back-top" href="#top" data-en="Back to top ↑" data-es="Volver arriba ↑">Back to top ↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year"></span> Apache River Apartments</span><span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></div>
+  </footer>
+</body>
+</html>

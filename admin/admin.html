@@ -13,30 +13,35 @@
   <script src="../js/supabase-config.js"></script>
   <!-- Opcional: solo para importar los departamentos de muestra una vez -->
   <script src="../js/data.js"></script>
+  <script src="js/admin-i18n.js" defer></script>
   <script src="js/admin-schema.js" defer></script>
   <script src="js/admin-store.js" defer></script>
   <script src="js/admin.js" defer></script>
 </head>
 <body>
   <div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal" data-i18n-aria="Menú principal">
       <div class="side-brand">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/><path d="M3 18c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/><path d="M3 24c4-4 6-4 10 0s6 4 10 0 4-3 6-2"/></svg>
-        <div><strong>APACHE RIVER</strong><span>Administración</span></div>
+        <div><strong>APACHE RIVER</strong><span data-i18n="Administración">Administración</span></div>
       </div>
       <nav class="side-nav" id="side-nav"></nav>
-      <a class="side-foot" href="../index.html" target="_blank" rel="noopener">Ver sitio web ↗</a>
-      <button class="side-foot" id="logout" type="button">Cerrar sesión</button>
+      <a class="side-foot" href="../index.html" target="_blank" rel="noopener" data-i18n="Ver sitio web ↗">Ver sitio web ↗</a>
+      <button class="side-foot" id="logout" type="button" data-i18n="Cerrar sesión">Cerrar sesión</button>
     </aside>
     <div class="scrim" id="scrim"></div>
 
     <div class="content">
       <header class="topbar">
-        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="sidebar"><span></span><span></span><span></span></button>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" data-i18n-aria="Abrir menú" aria-controls="sidebar"><span></span><span></span><span></span></button>
         <h1 id="page-title">Resumen</h1>
         <span class="top-actions" id="top-actions"></span>
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="Idioma">
+          <button type="button" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
       </header>
-      <main id="view" class="view"><p class="empty">Cargando…</p></main>
+      <main id="view" class="view"><p class="empty" data-i18n="Cargando…">Cargando…</p></main>
     </div>
   </div>
   <div id="toast" class="toast" role="status" hidden></div>

@@ -1,0 +1,23 @@
+/* Apache River — Solicitud de mantenimiento */
+.mx-wrap{max-width:780px}
+.mx-form .form-grid{margin-bottom:8px}
+.mx-h{margin:30px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--brass);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.mx-h:first-child{margin-top:0}
+.mx-q{margin:0 0 12px;color:var(--ink-soft)}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.choice{display:flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid #cdd6d1;border-radius:12px;background:var(--white);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.choice:hover{border-color:var(--brass)}
+.choice:has(input:checked){border-color:var(--ink);background:var(--mist)}
+.choice input{accent-color:var(--ink)}
+.mx-notes{margin-bottom:8px}
+.uploader{display:grid;place-items:center;padding:28px 16px;border:2px dashed #b9c6bf;border-radius:14px;background:var(--white);color:var(--ink-soft);text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.uploader:hover{border-color:var(--brass);background:var(--mist)}
+.mx-thumbs{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 26px}
+.mx-thumb{position:relative;width:96px;height:72px;border-radius:10px;background:var(--river) center/cover no-repeat}
+.mx-thumb button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border:0;border-radius:50%;background:#9b3d3d;color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.mx-form .button{margin-top:6px}
+.mx-done{text-align:center}
+.mx-done .done-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border-radius:50%;background:#e7f3ec;color:#2f6b4f;font-size:28px}
+.mx-done h2{margin:0 0 10px;font-size:32px}
+.mx-done p{max-width:440px;margin:0 auto 14px}
+.mx-ref{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--mist);color:var(--ink);font-weight:600;letter-spacing:.08em}

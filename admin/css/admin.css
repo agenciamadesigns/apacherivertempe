@@ -681,3 +681,46 @@ details.more[open] summary {
   color: var(--tx);
   border-style: solid;
 }
+
+/* Mantenimiento */
+.pill.progress {
+  background: #2f6fb722;
+  color: #2f6fb7;
+}
+.imgs a {
+  display: block;
+}
+
+* Selector de idioma ES | EN */
+.lang {
+  display: inline-flex;
+  border: 1px solid var(--ln);
+  border-radius: 9px;
+  overflow: hidden;
+  flex: none;
+}
+.topbar .lang {
+  margin-left: 8px;
+}
+.lang button {
+  border: 0;
+  background: var(--card);
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--mu);
+}
+.lang button.on {
+  background: var(--ac);
+  color: var(--ac-tx);
+}
+.login .lang {
+  justify-self: end;
+}
+
+/* 2) REEMPLAZA la regla existente ".thumb.is-empty::after" por esta
+      (así el texto "Foto original" también cambia de idioma): */
+.thumb.is-empty::after {
+  content: attr(data-empty);
+}

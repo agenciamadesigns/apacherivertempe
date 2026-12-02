@@ -1,6 +1,10 @@
 // Apache River — Definición de secciones, campos y catálogos.
 // Para agregar un campo nuevo basta con añadirlo aquí: la tabla y el formulario se actualizan solos.
+// Los textos se escriben en español; la traducción al inglés vive en admin-i18n.js.
 (function () {
+  const I = window.AdminI18n;
+  const tr = (s) => I.tr(s);
+
   const L = {
     unitStatus: [
       ["available", "Disponible"],
@@ -43,13 +47,22 @@
       ["1", "Edificio 1"],
       ["2", "Edificio 2"],
     ],
+    mStatus: [
+      ["new", "Nueva"],
+      ["progress", "En proceso"],
+      ["done", "Resuelta"],
+      ["cancelled", "Cancelada"],
+    ],
   };
   const money = (v) =>
     v || v === 0 ? "$" + Number(v).toLocaleString("en-US") : "—";
   const thumb = (d) =>
     `<div class="thumb" style="background-image:url('${AdminUtil.esc((d.images || [])[0] || "")}')"></div>`;
   const pill = (list, v) =>
-    `<span class="pill ${AdminUtil.esc(v)}">${AdminUtil.esc((list.find((x) => x[0] === String(v)) || [0, v || "—"])[1])}</span>`;
+    `<span class="pill ${AdminUtil.esc(v)}">${AdminUtil.esc(tr((list.find((x) => x[0] === String(v)) || [0, v || "—"])[1]))}</span>`;
+  // Texto bilingüe de un registro: en español prefiere el campo ES, en inglés el EN
+  const bi = (d, en, es) =>
+    I.lang === "en" ? d[en] || d[es] || "" : d[es] || d[en] || "";
 
   window.AdminUtil = {
     esc: (s) =>
@@ -66,6 +79,7 @@
       ),
     money,
     pill,
+    bi,
     lists: L,
     timeLabel: (t) => {
       const m = /^(\d{2}):(\d{2})$/.exec(t || "");
@@ -73,7 +87,11 @@
         const h = +m[1];
         return `${h % 12 || 12}:${m[2]} ${h >= 12 ? "PM" : "AM"}`;
       }
-      return t === "afternoon" ? "Tarde" : t === "morning" ? "Mañana" : "—";
+      return t === "afternoon"
+        ? tr("Tarde")
+        : t === "morning"
+          ? tr("Mañana")
+          : "—";
     },
   };
   const { esc } = window.AdminUtil;
@@ -133,6 +151,27 @@
       ],
     },
     {
+      group: "Mantenimiento",
+      items: [
+        {
+          id: "maintenance",
+          label: "Solicitudes",
+          icon: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
+          badge: "mnew",
+        },
+        {
+          id: "mcats",
+          label: "Categorías",
+          icon: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
+        },
+        {
+          id: "mlocs",
+          label: "Ubicaciones",
+          icon: "M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+        },
+      ],
+    },
+    {
       group: "Sitio web",
       items: [
         {
@@ -149,8 +188,104 @@
     },
   ];
 
+  // Categorías y ubicaciones de mantenimiento: dos secciones que comparten la misma
+  // colección ("moptions") y se distinguen por el campo "kind".
+  const moptSection = (kind, title, singular, noteLabel) => ({
+    coll: "moptions",
+    kind,
+    title,
+    singular,
+    search: ["nameEn", "nameEs"],
+    sortFn: (a, b) => (a.order || 0) - (b.order || 0),
+    fields: [
+      ["nameEn", "Nombre (EN)", "text"],
+      ["nameEs", "Nombre (ES)", "text"],
+      ["order", "Orden (1, 2, 3…)", "number"],
+    ],
+    cols: [
+      ["Nombre (EN)", (d) => `<b>${esc(d.nameEn || "")}</b>`],
+      ["Nombre (ES)", (d) => esc(d.nameEs || "")],
+      ["Orden", (d) => esc(d.order ?? "—")],
+    ],
+  });
+
   // Colecciones editables (CRUD)
   window.ADMIN_SECTIONS = {
+    maintenance: {
+      title: "Solicitudes de mantenimiento",
+      singular: "solicitud",
+      status: "status",
+      statusList: L.mStatus,
+      search: ["name", "unit", "category", "categoryEs", "location", "locationEs", "description"],
+      sort: "created",
+      filter: { key: "status", list: L.mStatus, label: "Todos los estados" },
+      fields: [
+        ["§", "Quién solicita"],
+        ["name", "Nombre", "text"],
+        ["unit", "Unidad / departamento", "text"],
+        ["phone", "Teléfono", "tel"],
+        ["email", "Correo", "email"],
+        ["§", "Problema"],
+        ["category", "Categoría", "text"],
+        ["location", "Ubicación", "text"],
+        ["description", "Descripción", "area"],
+        ["§", "Acceso a la propiedad"],
+        [
+          "access",
+          "¿Permiso para entrar sin avisar?",
+          "select",
+          [
+            ["yes", "Sí, pueden entrar"],
+            ["no", "No, hay que coordinar"],
+          ],
+        ],
+        ["accessNotes", "Cuándo se puede entrar / indicaciones", "area"],
+        ["§", "Fotos enviadas"],
+        ["photos", "Fotos del problema", "attachments"],
+        ["§", "Seguimiento"],
+        ["status", "Estado", "select", L.mStatus],
+        ["notes", "Notas internas", "area"],
+      ],
+      cols: [
+        ["Recibida", (d) => esc((d.created || "").slice(0, 10))],
+        [
+          "Residente",
+          (d) =>
+            `<b>${esc(d.name || "")}</b><br><small>${tr("Unidad")} ${esc(d.unit || "—")} · ${esc(d.phone || "")}</small>`,
+        ],
+        [
+          "Problema",
+          (d) =>
+            `<b>${esc(bi(d, "category", "categoryEs") || "—")}</b> · ${esc(bi(d, "location", "locationEs") || "—")}<br><small>${esc((d.description || "").slice(0, 70))}</small>`,
+        ],
+        [
+          "Acceso",
+          (d) =>
+            d.access === "yes"
+              ? `<span class="pill done">${tr("Pueden entrar")}</span>`
+              : `<span class="pill pending">${tr("Coordinar")}</span>`,
+        ],
+        [
+          "Fotos",
+          (d) =>
+            (d.photos || []).length
+              ? "📷 " + d.photos.length
+              : "<small>—</small>",
+        ],
+      ],
+    },
+    mcats: moptSection(
+      "category",
+      "Categorías de mantenimiento",
+      "categoría",
+      "Categoría",
+    ),
+    mlocs: moptSection(
+      "location",
+      "Ubicaciones de mantenimiento",
+      "ubicación",
+      "Ubicación",
+    ),
     units: {
       title: "Departamentos",
       singular: "departamento",
@@ -192,14 +327,14 @@
         [
           "Unidad",
           (d) =>
-            `<b>${esc(d.nameEs || d.nameEn || d.id)}</b><br><small>${esc(d.id)}</small>`,
+            `<b>${esc(bi(d, "nameEn", "nameEs") || d.id)}</b><br><small>${esc(d.id)}</small>`,
         ],
         [
           "Plano",
           (d) =>
             d.plan
-              ? `Plan ${esc(d.plan)}${d.building ? " · Ed. " + esc(d.building) : ""}`
-              : "<small>Sin plano</small>",
+              ? `Plan ${esc(d.plan)}${d.building ? " · " + I.t("Ed. ", "Bldg ") + esc(d.building) : ""}`
+              : `<small>${tr("Sin plano")}</small>`,
         ],
         ["Hab. / Baños", (d) => `${d.beds ?? "—"} / ${d.baths ?? "—"}`],
         ["Renta", (d) => money(d.price)],
@@ -220,7 +355,7 @@
       cols: [
         ["", thumb],
         ["Categoría", (d) => pill(L.gallery, d.cat)],
-        ["Pie de foto", (d) => esc(d.capEs || d.capEn || "")],
+        ["Pie de foto", (d) => esc(bi(d, "capEn", "capEs"))],
       ],
     },
     promos: {
@@ -239,8 +374,8 @@
         ["notes", "Condiciones", "area"],
       ],
       cols: [
-        ["Promoción", (d) => `<b>${esc(d.titleEs || d.titleEn || "")}</b>`],
-        ["Unidad", (d) => esc(d.unit || "Todas")],
+        ["Promoción", (d) => `<b>${esc(bi(d, "titleEn", "titleEs"))}</b>`],
+        ["Unidad", (d) => esc(d.unit || tr("Todas"))],
         ["Depósito", (d) => money(d.deposit)],
         ["Vigencia", (d) => esc(d.until || "—")],
       ],
@@ -337,9 +472,9 @@
           "SMS",
           (d) =>
             d.smsSent
-              ? "✓ Enviado"
+              ? tr("✓ Enviado")
               : d.smsError
-                ? `<small title="${esc(d.smsError)}">⚠ Falló</small>`
+                ? `<small title="${esc(d.smsError)}">${tr("⚠ Falló")}</small>`
                 : "<small>—</small>",
         ],
       ],
