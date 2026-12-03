@@ -275,6 +275,19 @@
     el.innerHTML = `<form><h2>${d ? tx("Editar", "Edit") : tx("Agregar", "Add")} ${tr(s.singular)}</h2><div class="fgrid">${s.fields.map((f) => fieldHtml(f, cur[f[0]])).join("")}</div>
       <div class="form-actions"><button type="button" class="btn" id="cancel">${tr("Cancelar")}</button><button class="btn btn-p">${tr("Guardar")}</button></div></form>`;
     document.body.appendChild(el);
+    // Departamentos: la fecha "Disponible desde" solo aplica a Disponible y En mantenimiento
+    const DATED = ["available", "maintenance"];
+    if (key === "units") {
+      const st = $('[name="status"]', el),
+        lab = ($('[name="availableFrom"]', el) || {}).closest
+          ? $('[name="availableFrom"]', el).closest("label")
+          : null;
+      const sync = () => {
+        if (lab) lab.style.display = DATED.includes(st.value) ? "" : "none";
+      };
+      st.addEventListener("change", sync);
+      sync();
+    }
     const att = $("#att", el);
     if (att) {
       const ps = cur.photos || [];
@@ -357,6 +370,8 @@
         const v = $(`[name="${k}"]`, el).value;
         o[k] = t === "number" ? (v === "" ? null : Number(v)) : v.trim();
       });
+      // Si el departamento ya no está disponible ni en mantenimiento, se limpia la fecha
+      if (key === "units" && !DATED.includes(o.status)) o.availableFrom = "";
       // Categorías / ubicaciones: el tipo lo define la sección
       if (s.kind) o.kind = s.kind;
       if (key === "units") {

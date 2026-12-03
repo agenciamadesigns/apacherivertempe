@@ -196,6 +196,7 @@
     title,
     singular,
     search: ["nameEn", "nameEs"],
+    note: `Estas opciones aparecen en la lista <b>${noteLabel}</b> del formulario de <b>Solicitud de mantenimiento</b> del sitio. Puedes agregar, editar o quitar. Si quitas una, deja de aparecer en el formulario; las solicitudes ya recibidas no cambian. El número de <b>orden</b> define cómo se acomodan (1 aparece primero).`,
     sortFn: (a, b) => (a.order || 0) - (b.order || 0),
     fields: [
       ["nameEn", "Nombre (EN)", "text"],
@@ -297,6 +298,8 @@
         ["§", "Identificación"],
         ["id", "ID único (ej. A4)", "text"],
         ["status", "Estado", "select", L.unitStatus],
+        // Solo se muestra cuando el estado es Disponible o En mantenimiento (ver admin.js)
+        ["availableFrom", "Disponible desde (vacío = ahora o «Próximamente»)", "date"],
         ["plan", "Plano (grupo en Residencias)", "select", L.plan],
         ["building", "Edificio", "select", L.building],
         ["nameEn", "Nombre (EN) — opcional, ej. One-bedroom", "text"],
@@ -305,11 +308,6 @@
         ["beds", "Habitaciones", "number"],
         ["baths", "Baños", "number"],
         ["sqft", "Pies²", "number"],
-        [
-          "availableFrom",
-          "Disponible desde (vacío = disponible ahora)",
-          "date",
-        ],
         ["descEn", "Descripción (EN)", "area"],
         ["descEs", "Descripción (ES)", "area"],
         ["featEn", "Características EN (una por línea)", "area"],
@@ -339,6 +337,27 @@
         ["Hab. / Baños", (d) => `${d.beds ?? "—"} / ${d.baths ?? "—"}`],
         ["Renta", (d) => money(d.price)],
         ["Depósito", (d) => money(d.deposit)],
+        [
+          "Disponible desde",
+          (d) => {
+            if (d.status !== "available" && d.status !== "maintenance")
+              return "<small>—</small>";
+            if (!d.availableFrom)
+              return d.status === "available"
+                ? tr("Ahora")
+                : `<small>${tr("Sin fecha")}</small>`;
+            const dt = new Date(d.availableFrom + "T00:00:00");
+            return esc(
+              isNaN(dt)
+                ? d.availableFrom
+                : dt.toLocaleDateString(I.t("es-MX", "en-US"), {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  }),
+            );
+          },
+        ],
       ],
     },
     gallery: {

@@ -3,7 +3,7 @@
   const UI = window.ApacheUI;
   const root = document.getElementById("detail-root");
   if (!UI || !root) return;
-  const { card, availability, STATUS, bi, ICON } = UI;
+  const { card, availability, isListed, STATUS, bi, ICON } = UI;
   const UNITS = window.APACHE_UNITS || [];
   const lang = () => (document.documentElement.lang === "es" ? "es" : "en");
   const refresh = () => window.applyLanguage && window.applyLanguage();
@@ -15,7 +15,8 @@
 
   document.body.classList.add("detail-page");
   const id = new URLSearchParams(location.search).get("unit");
-  const u = UNITS.find((x) => x.id === id && x.status !== "maintenance");
+  // Solo se pueden ver los departamentos disponibles y los que están en mantenimiento
+  const u = UNITS.find((x) => x.id === id && isListed(x));
 
   if (!u) {
     root.innerHTML = `<section class="detail"><div class="container detail-empty">
@@ -55,7 +56,7 @@
     ? `<span class="unit-avail" ${bi(ae, as)}>${ae}</span>`
     : `<span class="unit-avail unit-avail-muted" ${bi(s.en, s.es)}>${s.en}</span>`;
 
-  const others = UNITS.filter((x) => x.id !== u.id && x.status !== "maintenance" && x.status !== "rented").slice(0, 3);
+  const others = UNITS.filter((x) => x.id !== u.id && isListed(x)).slice(0, 3);
 
   root.innerHTML = `
   <section class="detail">

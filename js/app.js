@@ -16,12 +16,23 @@
   };
   const state = { status: "available", beds: "all" };
 
+  // Solo se muestran en el sitio los departamentos disponibles y los que están en mantenimiento.
+  // Los reservados y rentados no aparecen en ningún filtro.
+  const isListed = (u) => u.status === "available" || u.status === "maintenance";
+
+  // Texto de disponibilidad para departamentos disponibles o en mantenimiento.
+  //  - Disponible sin fecha (o con fecha ya pasada): "Available now"
+  //  - Con fecha futura: "Available from <fecha>"
+  //  - En mantenimiento sin fecha: "Coming soon"
   function availability(u) {
-    if (u.status !== "available") return ["", ""];
-    if (!u.availableFrom || u.availableFrom === "now") return ["Available now", "Disponible ahora"];
-    const d = new Date(u.availableFrom + "T00:00:00");
+    if (!isListed(u)) return ["", ""];
+    const none = !u.availableFrom || u.availableFrom === "now";
+    const d = none ? null : new Date(u.availableFrom + "T00:00:00");
+    const valid = d && !isNaN(d);
+    if (u.status === "available" && (!valid || d <= new Date())) return ["Available now", "Disponible ahora"];
+    if (!valid) return ["Coming soon", "Próximamente"];
     const fmt = (l) => d.toLocaleDateString(l, { month: "short", day: "numeric", year: "numeric" });
-    return ["Available " + fmt("en-US"), "Disponible desde " + fmt("es-MX")];
+    return ["Available from " + fmt("en-US"), "Disponible desde " + fmt("es-MX")];
   }
 
 const ICON = {
@@ -69,7 +80,7 @@ const ICON = {
   function renderUnits() {
     const grid = $("#unit-grid");
     if (!grid) return;
-    const list = UNITS.filter((u) => u.status !== "maintenance" &&
+    const list = UNITS.filter((u) => isListed(u) &&
       (state.status === "all" || u.status === state.status) &&
       (state.beds === "all" || String(u.beds) === state.beds));
     grid.innerHTML = list.map(card).join("");
@@ -179,6 +190,6 @@ if (SB) {
     }
   }));
 
-  window.ApacheUI = { card, availability, STATUS, bi, ICON };
+  window.ApacheUI = { card, availability, isListed, STATUS, bi, ICON };
   renderUnits();
 })();

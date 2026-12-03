@@ -75,7 +75,13 @@
     "Ubicaciones de mantenimiento": "Maintenance locations",
     "Solicitudes de información": "Information requests",
     "Programación de visitas": "Tour scheduling",
-    
+
+    // Notas
+    "Estas opciones aparecen en la lista <b>Categoría</b> del formulario de <b>Solicitud de mantenimiento</b> del sitio. Puedes agregar, editar o quitar. Si quitas una, deja de aparecer en el formulario; las solicitudes ya recibidas no cambian. El número de <b>orden</b> define cómo se acomodan (1 aparece primero).":
+      "These options appear in the <b>Category</b> list of the site's <b>Maintenance request</b> form. You can add, edit or remove them. If you remove one, it no longer appears in the form; requests already received are not changed. The <b>order</b> number defines how they are arranged (1 appears first).",
+    "Estas opciones aparecen en la lista <b>Ubicación</b> del formulario de <b>Solicitud de mantenimiento</b> del sitio. Puedes agregar, editar o quitar. Si quitas una, deja de aparecer en el formulario; las solicitudes ya recibidas no cambian. El número de <b>orden</b> define cómo se acomodan (1 aparece primero).":
+      "These options appear in the <b>Location</b> list of the site's <b>Maintenance request</b> form. You can add, edit or remove them. If you remove one, it no longer appears in the form; requests already received are not changed. The <b>order</b> number defines how they are arranged (1 appears first).",
+
     // Campos comunes
     "Nombre": "Name",
     "Teléfono": "Phone",
@@ -136,7 +142,10 @@
     "Habitaciones": "Bedrooms",
     "Baños": "Bathrooms",
     "Pies²": "Sq ft",
-    "Disponible desde (vacío = disponible ahora)": "Available from (empty = available now)",
+    "Disponible desde (vacío = ahora o «Próximamente»)": "Available from (empty = now or “Coming soon”)",
+    "Disponible desde": "Available from",
+    "Ahora": "Now",
+    "Sin fecha": "No date",
     "Características EN (una por línea)": "Features EN (one per line)",
     "Características ES (una por línea)": "Features ES (one per line)",
     "Renta mensual (USD)": "Monthly rent (USD)",

@@ -2,7 +2,7 @@
 (function () {
   const UI = window.ApacheUI;
   if (!UI) return;
-  const { availability, STATUS, bi, ICON, card } = UI;
+  const { availability, isListed, STATUS, bi, ICON, card } = UI;
   const UNITS = window.APACHE_UNITS || [];
   const lang = () => (document.documentElement.lang === "es" ? "es" : "en");
   const refresh = () => window.applyLanguage && window.applyLanguage();
@@ -51,7 +51,7 @@
     const isAvail = u.status === "available";
     photos = (u.images && u.images.length ? u.images : [u.image]).map(big);
 
-    // NUEVO: los otros departamentos disponibles (máximo 3, sin contar el actual)
+    // Los otros departamentos disponibles (máximo 3, sin contar el actual)
     const others = UNITS.filter((x) => x.id !== u.id && x.status === "available").slice(0, 3);
 
     const price = u.price
@@ -130,9 +130,10 @@
   }
 
   function open(id, el) {
-    const u = UNITS.find((x) => x.id === id && x.status !== "maintenance");
+    // Se pueden abrir los departamentos disponibles y los que están en mantenimiento
+    const u = UNITS.find((x) => x.id === id && isListed(x));
     if (!u) return false;
-    if (modal.hidden) opener = el || null; // NUEVO: solo guarda el botón original la primera vez
+    if (modal.hidden) opener = el || null; // solo guarda el botón original la primera vez
     render(u);
     closeBtn.setAttribute("aria-label", lang() === "es" ? "Cerrar" : "Close");
     modal.setAttribute("aria-label", lang() === "es" ? "Detalles del departamento" : "Home details");

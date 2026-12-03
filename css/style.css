@@ -2496,3 +2496,12 @@ body.um-open {
     grid-template-columns: 1fr;
   }
 }
+
+
+.status-maintenance {
+  background: #b8780c;
+  color: #fff;
+}
+.unit-card.is-maintenance .unit-photo {
+  filter: saturate(0.75);
+}
