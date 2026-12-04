@@ -2544,3 +2544,13 @@ body.um-open {
   width: fit-content;
   margin-top: 14px;
 }
+
+/* Agrega esto al final de css/style.css
+   (si ya habías pegado la versión anterior, bórrala y deja solo esta) */
+
+/* Enlaces de la columna de contacto, uno debajo del otro */
+.contact-panel .text-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 14px;
+}

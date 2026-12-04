@@ -137,26 +137,14 @@ const ICON = {
     const v = C[el.dataset.contact];
     if (!v) return;
     el.removeAttribute("data-en"); el.removeAttribute("data-es");
-    if (el.dataset.contact === "address") {
-      // La dirección abre Google Maps en una pestaña nueva
-      const a = document.createElement("a");
-      a.className = "contact-map";
-      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v);
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = v;
-      a.title = lang() === "es" ? "Ver en Google Maps" : "View on Google Maps";
-      el.textContent = "";
-      el.appendChild(a);
-    } else {
-      el.textContent = v;
-    }
+    el.textContent = v;
   });
   const mail = $("[data-contact-link]");
   if (mail && C.email) mail.href = "mailto:" + C.email;
-  // Enlace "Cómo llegar": abre Google Maps con la dirección del panel
+  // Enlace "Cómo llegar": usa el enlace directo que está en index.html.
+  // (Si algún día se define APACHE_CONFIG.mapsUrl, ese tiene prioridad.)
   const mapBtn = $("[data-contact-map]");
-  if (mapBtn) mapBtn.href = "https://maps.app.goo.gl/xGo1TSQRwELJgFDi7?g_st=aw" + encodeURIComponent(C.address || "Apache River Apartments");
+  if (mapBtn && C.mapsUrl) mapBtn.href = C.mapsUrl;
 
   // Forms
   $$("form[data-form]").forEach((form) => form.addEventListener("submit", async (e) => {
