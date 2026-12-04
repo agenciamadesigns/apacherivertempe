@@ -143,8 +143,10 @@ const ICON = {
   if (mail && C.email) mail.href = "mailto:" + C.email;
   // Enlace "Cómo llegar": usa el enlace directo que está en index.html.
   // (Si algún día se define APACHE_CONFIG.mapsUrl, ese tiene prioridad.)
-  const mapBtn = $("[data-contact-map]");
-  if (mapBtn && C.mapsUrl) mapBtn.href = C.mapsUrl;
+  if (C.mapsUrl) $$("[data-contact-map]").forEach((a) => { a.href = C.mapsUrl; });
+  // Mapa incrustado: si en el panel se captura otra dirección, el mapa la usa
+  const mapEmbed = $("[data-contact-map-embed]");
+  if (mapEmbed && C.address) mapEmbed.src = "https://www.google.com/maps?q=" + encodeURIComponent(C.address) + "&output=embed";
 
   // Forms
   $$("form[data-form]").forEach((form) => form.addEventListener("submit", async (e) => {

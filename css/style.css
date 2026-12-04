@@ -2554,3 +2554,87 @@ body.um-open {
   width: fit-content;
   margin-top: 14px;
 }
+/* Agrega esto al final de css/style.css
+   (si ya habías pegado una versión anterior de contact-map.css, bórrala y deja solo esta) */
+
+/* Enlaces de la columna de contacto, uno debajo del otro */
+.contact-panel .text-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 14px;
+}
+
+/* Mapa incrustado de Google Maps */
+.contact-map-embed {
+  margin-top: 24px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  aspect-ratio: 4 / 3;
+  background: #e8ece9;
+}
+.contact-map-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Agrega esto al final de css/style.css
+   (si ya habías pegado una versión anterior de contact-map.css, bórrala y deja solo esta) */
+
+/* Enlaces de la columna de contacto, uno debajo del otro */
+.contact-panel .text-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 14px;
+}
+
+/* Sección "Descubre cómo llegar": texto a la izquierda, mapa a la derecha */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.location-copy {
+  margin: 18px 0 0;
+  max-width: 44ch;
+}
+.location-address {
+  margin: 22px 0 18px;
+}
+.location-address strong {
+  font-weight: 600;
+}
+.location-text .text-link {
+  display: flex;
+  width: fit-content;
+}
+.location-map {
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  background: #e8ece9;
+}
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 760px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  .location-map {
+    justify-self: stretch;
+    max-width: none;
+  }
+}
