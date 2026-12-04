@@ -135,10 +135,28 @@ const ICON = {
   // Contact details from config (removes the "coming soon" translation attrs when filled)
   $$("[data-contact]").forEach((el) => {
     const v = C[el.dataset.contact];
-    if (v) { el.textContent = v; el.removeAttribute("data-en"); el.removeAttribute("data-es"); }
+    if (!v) return;
+    el.removeAttribute("data-en"); el.removeAttribute("data-es");
+    if (el.dataset.contact === "address") {
+      // La dirección abre Google Maps en una pestaña nueva
+      const a = document.createElement("a");
+      a.className = "contact-map";
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = v;
+      a.title = lang() === "es" ? "Ver en Google Maps" : "View on Google Maps";
+      el.textContent = "";
+      el.appendChild(a);
+    } else {
+      el.textContent = v;
+    }
   });
   const mail = $("[data-contact-link]");
   if (mail && C.email) mail.href = "mailto:" + C.email;
+  // Enlace "Cómo llegar": abre Google Maps con la dirección del panel
+  const mapBtn = $("[data-contact-map]");
+  if (mapBtn) mapBtn.href = "https://maps.app.goo.gl/xGo1TSQRwELJgFDi7?g_st=aw" + encodeURIComponent(C.address || "Apache River Apartments");
 
   // Forms
   $$("form[data-form]").forEach((form) => form.addEventListener("submit", async (e) => {

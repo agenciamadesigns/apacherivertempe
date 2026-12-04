@@ -2505,3 +2505,42 @@ body.um-open {
 .unit-card.is-maintenance .unit-photo {
   filter: saturate(0.75);
 }
+
+/* Agrega esto al final de css/style.css */
+.contact-map {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.contact-map::after {
+  content: " ↗";
+  font-size: 0.85em;
+}
+.contact-map:hover,
+.contact-map:focus-visible {
+  opacity: 0.75;
+}
+
+/* Agrega esto al final de css/style.css */
+
+/* Dirección como enlace (cuando ya está capturada en el panel) */
+.contact-map {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+.contact-map::after {
+  content: " ↗";
+  font-size: 0.85em;
+}
+.contact-map:hover,
+.contact-map:focus-visible {
+  opacity: 0.75;
+}
+
+/* Enlaces de la columna de contacto, uno debajo del otro */
+.contact-panel .text-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 14px;
+}
